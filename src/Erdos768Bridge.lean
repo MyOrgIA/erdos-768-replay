@@ -48,12 +48,19 @@ theorem bridgeError_tendsto_zero : Tendsto bridgeError atTop (nhds 0) := by
         Real.log ((N : ℝ) / (Erdos768.Acount (N : ℝ) : ℝ)) / Erdos768.Sscale (N : ℝ) - Erdos768.c₀)
       atTop (nhds (Erdos768.c₀ - Erdos768.c₀)) :=
     h1.sub tendsto_const_nhds
-  simpa [bridgeError] using h2
+  have h3 : bridgeError = (fun N : ℕ ↦
+      Real.log ((N : ℝ) / (Erdos768.Acount (N : ℝ) : ℝ)) / Erdos768.Sscale (N : ℝ) -
+        Erdos768.c₀) := by
+    funext N
+    rfl
+  rw [h3]
+  simpa using h2
 
 /-- The FC counting function coincides with the ported `Acount` at natural numbers. -/
 theorem count_eq (N : ℕ) : FC768.erdos768Count N = Erdos768.Acount (N : ℝ) := by
   classical
   simp only [FC768.erdos768Count, Erdos768.Acount, Nat.floor_natCast]
+  rfl
 
 end Erdos768Bridge
 
@@ -61,7 +68,7 @@ namespace FC768
 
 theorem c₀_pos : 0 < Erdos768.c₀ := by
   have h : Real.log 2 > 0 := Real.log_pos (by norm_num)
-  show 0 < 1 / (2 * Real.sqrt (Real.log 2))
+  change 0 < 1 / (2 * Real.sqrt (Real.log 2))
   exact one_div_pos.mpr (mul_pos zero_lt_two (Real.sqrt_pos.mpr h))
 
 /-- **Erdős Problem 768 — the Formal Conjectures statement, proved.**
@@ -78,7 +85,7 @@ theorem erdos_768 : ∃ c > 0, ∃ error : ℕ → ℝ,
   · rw [isLittleO_one_iff]
     exact Erdos768Bridge.bridgeError_tendsto_zero
   · have hS : ∀ᶠ N : ℕ in atTop, 0 < Erdos768.Sscale (N : ℝ) :=
-      Erdos768.eventually_Sscale_pos.comp tendsto_natCast_atTop_atTop
+      tendsto_natCast_atTop_atTop.eventually Erdos768.eventually_Sscale_pos
     filter_upwards [Filter.eventually_ge_atTop 1, hS] with N hN hSpos
     have hN' : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
     have hA : 1 ≤ Erdos768.Acount (N : ℝ) := Erdos768.one_le_Acount hN'
@@ -103,12 +110,16 @@ theorem erdos_768 : ∃ c > 0, ∃ error : ℕ → ℝ,
           congr 1
           simp only [Erdos768Bridge.bridgeError]
           field_simp [hS0]
+          ring
       _ = Real.exp (-(Erdos768.c₀ + Erdos768Bridge.bridgeError N) * erdos768Scale N) := by
           congr 1
           simp [erdos768Scale, Erdos768.Sscale]
+          ring
 
 end FC768
 
-/-- The bridge theorem depends only on the three standard Lean axioms. -/
+-- The bridge theorem must depend only on the three standard Lean axioms
+-- (no `sorryAx`): the guard below fails the build otherwise.
+/-- info: 'FC768.erdos_768' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FC768.erdos_768
