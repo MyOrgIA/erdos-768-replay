@@ -1,0 +1,27 @@
+# NOTICE
+
+This repository (erdos-768-replay) contains:
+
+1. Vendored Lean formalization of Eric Li, *The Sylow Divisor Condition: a
+   Resolution of Erdős Problem 768* (arXiv:2606.24872), as ported to
+   Lean/Mathlib 4.33.0 by plby in `plby/lean-proofs`, commit
+   `8822f7ddef30fadbd92e1c6ab4ed897af356af5e` (subtree
+   `src/latest/ErdosProblems/Erdos768`, plus minimal import closures from
+   `src/latest/ErdosProblems/Erdos49/PNT` and `src/latest/PrimeNumberTheoremAnd`),
+   licensed under the Apache License 2.0.
+
+2. A verbatim restatement of `FormalConjectures/ErdosProblems/768.lean` from
+   `google-deepmind/formal-conjectures`, blob
+   `fb351a524a8102ed396301801b7dc317b0e6c436`, Copyright 2026 The Formal
+   Conjectures Authors, Apache 2.0. The restatement and its documented
+   deviations are in `src/FC768.lean`; the untouched original is in
+   `reference/FC-768.lean`.
+
+3. Original bridge code (`src/Erdos768Bridge.lean`, `controls/`) by DerFredy,
+   Apache 2.0, whose contribution is the comparison and verification
+   procedure only. All mathematical and formalization credit stays with
+   Eric Li, plby, and the Formal Conjectures Authors.
+
+The Erdős Problem 768 statement itself originates from erdosproblems.com
+(problem 768; references: Erdős, *Remarks on some problems in number
+theory*, Math. Balkanica 1974).
